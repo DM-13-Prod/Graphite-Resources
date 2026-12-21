@@ -1,0 +1,21 @@
+name: Validate resources
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm ci --prefix generator --no-audit --no-fund
+      - run: npm test --prefix generator
+      - run: python generator/generate_funding.py

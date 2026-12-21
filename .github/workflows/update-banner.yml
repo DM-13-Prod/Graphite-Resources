@@ -1,0 +1,56 @@
+name: Update funding banner
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - config.json
+      - generator/**
+      - .github/workflows/update-banner.yml
+  workflow_dispatch:
+    inputs:
+      core_amount:
+        description: '#Core cumulative total in USD; blank keeps the current value'
+        type: string
+      android_amount:
+        description: '#Android cumulative total in USD; blank keeps the current value'
+        type: string
+      ipad_amount:
+        description: '#iPad cumulative total in USD; blank keeps the current value'
+        type: string
+
+concurrency:
+  group: graphite-resources-release
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm ci --prefix generator --no-audit --no-fund
+      - run: python generator/generate_funding.py
+        env:
+          CORE_AMOUNT: ${{ inputs.core_amount }}
+          ANDROID_AMOUNT: ${{ inputs.android_amount }}
+          IPAD_AMOUNT: ${{ inputs.ipad_amount }}
+      - name: Run generator tests
+        run: npm test --prefix generator
+      - name: Publish one atomic funding snapshot
+        run: |
+          git add config.json README.md data/funding.json output
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update Graphite funding progress'
+            git push origin HEAD:main
+          fi
