@@ -53,10 +53,14 @@ def generate(root=ROOT, amounts=None):
         raise ValueError('Expected one funding loop and one still in README.md')
     text = IMAGE.sub(lambda match: paths[match[1]], text)
 
-    (root / 'output').mkdir(exist_ok=True)
+    current = root / 'output/current'
+    current.mkdir(parents=True, exist_ok=True)
     (root / 'data').mkdir(exist_ok=True)
     for key, path in paths.items():
         (root / path).write_bytes(images[key])
+        # Git stores the same blob for both paths. Consumers can follow main
+        # without needing a commit in their own repository for every update.
+        (current / f'{key}.webp').write_bytes(images[key])
     source.write_bytes(raw)
     readme.write_text(text, encoding='utf-8', newline='\n')
     (root / 'data/funding.json').write_bytes(encode(feed))

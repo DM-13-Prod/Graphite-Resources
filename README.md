@@ -13,7 +13,9 @@ Public funding totals and the WebP banner generator for **Graphite** by Allotrop
 
 [data/funding.json](data/funding.json) lists `#Core`, `#Android` and `#iPad` in order. Each track has a `tag`, an amount `raised` and a `goal` in USD. A bar stops at 100% while the amount shows the full total. Each track must reach its own goal to unlock Graphene & Carbyne.
 
-`banner.loop` and `banner.still` are paths from the repository root. Their shared filename prefix is the first 16 hex digits of `banner.sha256`, computed over the loop bytes followed by the still bytes. Graphite imports the snapshot and both images from one revision and verifies the pair before publishing it in both READMEs.
+Both Graphite READMEs follow the [animation](output/current/loop.webp) and [reduced-motion still](output/current/still.webp) on `main`. The generator publishes these paths and the JSON in the same commit.
+
+For a reproducible pair, read `banner.loop` and `banner.still` at the same Git revision as the JSON. Their shared filename prefix is the first 16 hex digits of `banner.sha256`, computed over the loop bytes followed by the still bytes.
 
 ## Local development
 

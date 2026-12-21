@@ -43,6 +43,8 @@ class FundingTest(unittest.TestCase):
                 self.assertNotEqual(previous, digest)
                 previous = digest
                 self.assertEqual(len(list((root / 'output').glob('*.webp'))), 2)
-                for name in pair:
+                for kind, name in zip(('loop', 'still'), pair):
                     self.assertIn(digest[:16], name)
                     self.assertIn(name, (root / 'README.md').read_text(encoding='utf-8'))
+                    self.assertEqual((root / 'output/current' / f'{kind}.webp').read_bytes(),
+                                     (root / name).read_bytes())
