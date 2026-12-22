@@ -46,7 +46,17 @@ def generate(root=ROOT, amounts=None):
 
     digest = hashlib.sha256(images['loop'] + images['still']).hexdigest()
     paths = {key: f'output/{digest[:16]}-{key}.webp' for key in images}
-    feed = {'schemaVersion': 1, 'currency': 'USD', **config, 'banner': {**paths, 'sha256': digest}}
+    # Clients compare revisions, not amounts: corrections can lower a total.
+    # Re-rendering the same figures (including in CI) must be idempotent.
+    snapshot = root / 'data/funding.json'
+    previous = json.loads(snapshot.read_bytes()) if snapshot.exists() else {}
+    revision = previous.get('revision', 0)
+    if type(revision) is not int or revision < 0:
+        raise ValueError('Invalid previous funding revision')
+    if not revision or previous.get('tracks') != config['tracks']:
+        revision += 1
+    feed = {'schemaVersion': 1, 'revision': revision, 'currency': 'USD', **config,
+            'banner': {**paths, 'sha256': digest}}
     readme = root / 'README.md'
     text = readme.read_text(encoding='utf-8')
     if sorted(IMAGE.findall(text)) != ['loop', 'still']:
@@ -63,7 +73,7 @@ def generate(root=ROOT, amounts=None):
         (current / f'{key}.webp').write_bytes(images[key])
     source.write_bytes(raw)
     readme.write_text(text, encoding='utf-8', newline='\n')
-    (root / 'data/funding.json').write_bytes(encode(feed))
+    snapshot.write_bytes(encode(feed))
     for old in (root / 'output').glob('*.webp'):
         name = old.relative_to(root).as_posix()
         if IMAGE.fullmatch(name) and name not in paths.values():

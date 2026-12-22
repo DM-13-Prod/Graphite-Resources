@@ -32,16 +32,19 @@ class FundingTest(unittest.TestCase):
             for name in ['README.md', 'config.json']:
                 (root / name).write_bytes((ROOT / name).read_bytes())
             previous = None
-            for value in ['0', '123.45']:
+            for value, revision in [('123.45', 1), ('0', 2), ('0', 2)]:
                 generate(root, {'CORE_AMOUNT': value, 'ANDROID_AMOUNT': '0', 'IPAD_AMOUNT': '1500'})
                 feed = json.loads((root / 'data/funding.json').read_bytes())
+                self.assertEqual(feed['revision'], revision)
                 self.assertEqual(feed['tracks'][0]['raised'], float(value))
                 self.assertEqual(feed['tracks'], json.loads((root / 'config.json').read_bytes())['tracks'])
                 pair = [feed['banner'][key] for key in ('loop', 'still')]
                 digest = hashlib.sha256(b''.join((root / f).read_bytes() for f in pair)).hexdigest()
                 self.assertEqual(digest, feed['banner']['sha256'])
-                self.assertNotEqual(previous, digest)
+                if previous is not None:
+                    self.assertEqual(previous == digest, value == previous_value)
                 previous = digest
+                previous_value = value
                 self.assertEqual(len(list((root / 'output').glob('*.webp'))), 2)
                 for kind, name in zip(('loop', 'still'), pair):
                     self.assertIn(digest[:16], name)

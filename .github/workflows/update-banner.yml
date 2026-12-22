@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - config.json
+      - data/funding.json
+      - data/news.json
       - generator/**
       - .github/workflows/update-banner.yml
   workflow_dispatch:
@@ -54,3 +56,13 @@ jobs:
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update Graphite funding progress'
             git push origin HEAD:main
           fi
+      # Pushes by GITHUB_TOKEN do not start another workflow. Invalidate the
+      # two mutable branch URLs here, after the snapshot is on main.
+      - name: Refresh jsDelivr snapshots
+        shell: bash
+        run: |
+          for feed in funding news; do
+            curl --fail-with-body --silent --show-error --max-time 20 --retry 2 \
+              "https://purge.jsdelivr.net/gh/DM-13-Prod/Graphite-Resources@main/data/$feed.json" \
+              | jq -e '.status == "finished" and (.paths | length > 0) and all(.paths[]; .throttled == false and all(.providers[]; . == true))'
+          done
