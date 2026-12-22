@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
-  "revision": 1,
+  "revision": 2,
   "currency": "USD",
   "fps": 8,
   "tracks": [
     {
       "tag": "#Core",
-      "raised": 0,
+      "raised": 101,
       "goal": 350
     },
     {
       "tag": "#Android",
-      "raised": 0,
+      "raised": 101,
       "goal": 1000
     },
     {
       "tag": "#iPad",
-      "raised": 0,
+      "raised": 101,
       "goal": 1500
     }
   ],
   "banner": {
-    "loop": "output/5da16a2b548ed00e-loop.webp",
-    "still": "output/5da16a2b548ed00e-still.webp",
-    "sha256": "5da16a2b548ed00e670c9fe676f346598447a43c89fdfa63f21fcdb61d60d902"
+    "loop": "output/d46f49af0ea9fb56-loop.webp",
+    "still": "output/d46f49af0ea9fb56-still.webp",
+    "sha256": "d46f49af0ea9fb56b99c130fec5900f07ccfbbe6f9f7d998e45442c15963bbea"
   }
 }

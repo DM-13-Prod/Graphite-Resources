@@ -3,17 +3,17 @@
   "tracks": [
     {
       "tag": "#Core",
-      "raised": 0,
+      "raised": 101,
       "goal": 350
     },
     {
       "tag": "#Android",
-      "raised": 0,
+      "raised": 101,
       "goal": 1000
     },
     {
       "tag": "#iPad",
-      "raised": 0,
+      "raised": 101,
       "goal": 1500
     }
   ]
