@@ -3,8 +3,8 @@
 Public funding totals and the WebP banner generator for **Graphite** by Allotrope.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="output/d46f49af0ea9fb56-still.webp">
-  <img src="output/d46f49af0ea9fb56-loop.webp" width="100%" alt="Graphite funding progress: Core, Android and iPad">
+  <source media="(prefers-reduced-motion: reduce)" srcset="output/5da16a2b548ed00e-still.webp">
+  <img src="output/5da16a2b548ed00e-loop.webp" width="100%" alt="Graphite funding progress: Core, Android and iPad">
 </picture>
 
 [Funding data (JSON)](https://raw.githubusercontent.com/DM-13-Prod/Graphite-Resources/main/data/funding.json) · [Support Allotrope](https://app.lava.top/allotrope?tabId=about)
