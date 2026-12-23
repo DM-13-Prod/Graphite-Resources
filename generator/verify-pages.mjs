@@ -32,4 +32,4 @@ async function verify(name) {
   }
 }
 
-await Promise.all(['funding', 'news'].map(verify));
+await Promise.all(['funding', 'news', 'founders'].map(verify));

@@ -7,6 +7,7 @@ on:
       - config.json
       - data/funding.json
       - data/news.json
+      - data/founders.json
       - generator/**
       - .github/workflows/update-banner.yml
   workflow_dispatch:
